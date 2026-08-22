@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Consulta Agencias y VIN - Vento Postventa</title>
+<title>Consulta Agencias - Vento Postventa</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <!-- Librería para capturas de pantalla -->
@@ -16,10 +16,7 @@
 */
 :root {
   --vento-white: #FFFFFF;
-  --vento-bg: #F8F9FA;
-  --vento-black: #1A1A1A;
-  --vento-gray-dark: #4B5563;
-  --vento-gray-light: #E5E7EB;
+  --vento-black: #000000;
   --vento-orange: #F28F17;
   --vento-orange-hover: #D97D11;
   
@@ -30,7 +27,7 @@
 }
 body { 
   font-family: 'Inter', system-ui, -apple-system, sans-serif; 
-  background-color: var(--vento-bg); 
+  background-color: var(--vento-white); 
   margin: 0; 
   padding: 0; 
   color: var(--vento-black); 
@@ -104,7 +101,7 @@ body {
   left: 20px;
   top: 50%;
   transform: translateY(-50%);
-  color: var(--vento-gray-dark);
+  color: var(--vento-black);
   font-size: 18px;
 }
 .input-box input { 
@@ -136,7 +133,7 @@ body {
   background: var(--vento-white); 
   border-radius: var(--radius); 
   padding: 24px; 
-  border: 2px solid var(--vento-gray-light); 
+  border: 2px solid var(--vento-black); 
   cursor: pointer; 
   transition: all 0.2s ease; 
   display: flex; 
@@ -157,7 +154,6 @@ body {
 }
 .kiosco-card:hover { 
   transform: translateY(-4px); 
-  border-color: var(--vento-black); 
   box-shadow: var(--shadow-lg); 
 }
 .kiosco-card:hover::before {
@@ -178,21 +174,14 @@ body {
   gap: 12px;
   margin-top: auto;
 }
-.data-group {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
 .data-label {
   font-size: 12px;
   text-transform: uppercase;
-  color: var(--vento-gray-dark);
+  color: var(--vento-black);
   font-weight: 700;
   letter-spacing: 0.5px;
-}
-.data-value {
-  font-size: 15px;
-  font-weight: 600;
+  display: block;
+  margin-bottom: 6px;
 }
 /* Badges Corporativos */
 .badge {
@@ -222,7 +211,6 @@ body {
   color: var(--vento-black);
   border: 1px solid var(--vento-black);
 }
-
 /* Mensaje de Agencia No Encontrada */
 #no-results-msg {
   grid-column: 1 / -1;
@@ -248,24 +236,14 @@ body {
 }
 .no-results-text {
   font-size: 15px;
-  color: var(--vento-gray-dark);
+  color: var(--vento-black);
   max-width: 650px;
   line-height: 1.6;
 }
-.no-results-highlight {
-  color: var(--vento-white);
-  font-weight: 800;
-  background: var(--vento-black);
-  padding: 4px 10px;
-  border-radius: 6px;
-  display: inline-block;
-  margin-top: 4px;
-}
-
 /* Modal */
 .overlay-blur { 
   position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; 
-  background-color: rgba(26, 26, 26, 0.6); 
+  background-color: rgba(0, 0, 0, 0.7); 
   backdrop-filter: blur(6px); 
   z-index: 999; 
   display: none;
@@ -297,7 +275,7 @@ body {
   justify-content:space-between; 
   align-items:flex-start; 
   border-bottom: 2px solid var(--vento-black); 
-  background-color: var(--vento-bg);
+  background-color: var(--vento-white);
   border-radius: 14px 14px 0 0;
 }
 .modal-header-content {
@@ -335,37 +313,7 @@ body {
   max-height: 80vh; 
   overflow-y: auto; 
 }
-
-/* Sección Acción Base */
-.action-box {
-  background: var(--vento-bg);
-  color: var(--vento-black);
-  padding: 20px;
-  border-radius: var(--radius);
-  margin-bottom: 30px;
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  border: 2px dashed var(--vento-gray-dark);
-}
-.action-icon {
-  font-size: 24px;
-  color: var(--vento-black);
-}
-.action-details {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.action-label {
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  color: var(--vento-gray-dark);
-  font-weight: 800;
-}
-
-/* Inputs VIN y Selectores */
+/* Inputs Selectores */
 .vin-section-title {
   font-size: 16px;
   font-weight: 800;
@@ -393,33 +341,15 @@ body {
   border-color: var(--vento-orange); 
   box-shadow: 0 0 0 4px rgba(242, 143, 23, 0.15);
 }
-.input-vin::placeholder {
-  color: #9CA3AF;
-  font-weight: 500;
-}
 select.input-vin {
   cursor: pointer;
   appearance: none;
-  background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%231A1A1A%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+  background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23000000%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
   background-repeat: no-repeat;
   background-position: right 20px top 50%;
   background-size: 12px auto;
 }
-#input-vin-modal {
-  text-transform: uppercase;
-  letter-spacing: 1px;
-}
-.small-note { 
-  font-size: 13px; 
-  color: var(--vento-gray-dark); 
-  margin-top: 10px; 
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-weight: 500;
-}
-
-/* Resultados VIN */
+/* Resultados */
 .result-box { 
   margin-top: 20px; 
   padding: 20px; 
@@ -427,33 +357,12 @@ select.input-vin {
   font-size: 14px; 
   display: none; 
   animation: slideDown 0.3s ease;
-  border: 2px solid var(--vento-gray-light);
+  border: 2px solid var(--vento-black);
 }
 @keyframes slideDown {
   from { opacity: 0; transform: translateY(-10px); }
   to { opacity: 1; transform: translateY(0); }
 }
-.warn-box { 
-  background-color: var(--vento-bg);
-  border: 2px solid var(--vento-orange);
-  color: var(--vento-black);
-}
-.result-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-  margin-top: 15px;
-  background: var(--vento-bg);
-  padding: 15px;
-  border-radius: 8px;
-  border: 1px solid var(--vento-gray-light);
-}
-.result-item {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
 /* Botón de Captura */
 .btn-capture {
   width: 100%;
@@ -479,7 +388,6 @@ select.input-vin {
   background-color: var(--vento-black);
   border-color: var(--vento-black);
 }
-
 /* Loader */
 .loader-container {
   grid-column: 1/-1; 
@@ -517,17 +425,19 @@ select.input-vin {
   <div id="kiosco-container">
     <div class="loader-container">
       <i class="fa-solid fa-circle-notch fa-spin"></i>
-      Sincronizando bases de datos operativas...
+      Sincronizando directorio de agencias...
     </div>
     
     <div id="no-results-msg">
       <i class="fa-solid fa-store-slash"></i>
       <div class="no-results-title">Agencia no localizada en el directorio</div>
       <div class="no-results-text">
-        Actualmente nuestro sistema central abarca las sucursales VENTO de la <strong>1 a la 292</strong>. <br><br>
-        Si la agencia que buscas tiene una numeración superior, se clasifica como una <strong>agencia de reciente apertura</strong>, por lo que su validación automática será:
-        <br><span class="no-results-highlight">PASA COMO GARANTÍA</span>
+        Si la agencia que buscas no se encuentra en el listado, evalúala manualmente basándote en el origen de su armado y activado. 
+        <br><strong>(Por defecto, toda agencia no registrada NO cuenta con kit de herramientas).</strong>
       </div>
+      <button onclick="abrirModalNuevaAgencia()" class="btn-capture" style="width: auto; padding: 12px 24px; margin-top: 10px;">
+        <i class="fa-solid fa-clipboard-list"></i> Evaluar Agencia Manualmente
+      </button>
     </div>
     
   </div>
@@ -541,64 +451,42 @@ select.input-vin {
       <div id="modal-badge-rev"></div>
       <div id="modal-titulo" class="modal-header-title">Agencia</div>
     </div>
-    <!-- No ocultamos la X en la captura ya que en tu ejemplo sí aparece -->
     <button class="modal-close" onclick="cerrarModal()" title="Cerrar"><i class="fa-solid fa-xmark"></i></button>
   </div>
   
   <div class="modal-body">
-    
     <div class="vin-section-title">
       <i class="fa-solid fa-users-gear" style="color: var(--vento-orange);"></i> 
-      1. Origen del Armado y Activado
+      Origen del Armado y Activado en VENTONET
     </div>
-    <select id="select-armado" class="input-vin" style="margin-bottom: 25px;" onchange="evaluarDictamenGlobal()">
-      <option value="SIN_REGISTRO">Sin Registro (Mantener Regla de Base de Datos)</option>
+    <select id="select-armado" class="input-vin" style="margin-bottom: 10px;" onchange="evaluarDictamen()">
+      <option value="" disabled selected>Selecciona una opción...</option>
       <option value="CEDIS">CEDIS</option>
       <option value="CESVE">CESVE</option>
+      <option value="AGENCIA">SIN REGISTRO EN VENTONET</option>
     </select>
-
-    <div class="action-box">
-      <i class="fa-solid fa-clipboard-check action-icon"></i>
-      <div class="action-details">
-        <span class="action-label">Acción Base Calculada</span>
-        <div id="detalle-accion-container"></div>
-      </div>
-    </div>
-    
-    <div class="vin-section-title">
-      <i class="fa-solid fa-barcode" style="color: var(--vento-orange);"></i> 
-      2. Validación de VIN (Proyecto S)
-    </div>
-    
-    <input type="text" id="input-vin-modal" class="input-vin" placeholder="Ingresa los 17 caracteres de la moto..." onkeyup="evaluarDictamenGlobal()" maxlength="17">
-    <div class="small-note"><i class="fa-solid fa-circle-info"></i> El número de serie validado en la base de datos sobrescribe la acción base de la agencia.</div>
     
     <div id="resultado-vin-box" class="result-box"></div>
-
-    <!-- Botón de captura (se le agrega la clase 'no-capture' para que desaparezca en la foto final) -->
+    
     <button id="btn-captura" class="btn-capture no-capture" onclick="copiarCaptura()" style="display: none;">
       <i class="fa-solid fa-camera"></i> Copiar Dictamen al Portapapeles
     </button>
-    
   </div>
 </div>
+
 <script>
 // ==========================================
 // CONFIGURACIÓN DE COLUMNAS 
 // ==========================================
 const COL_AGENCIA_NOMBRE = 1;   
-const COL_ACCION_BASE = 13;     
 const COL_PUEDE_REPORTAR = 14;  
 // ==========================================
 const sheetId = '1ZV84x-E4d_iJz7An7aKQ5qjyK6p0vil81GGqrJbmLJY'; 
 const urlAgencias = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:csv&sheet=Agencias`; 
-const urlSeries = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:csv&sheet=Proyecto+S`; 
-let cacheSeries = [];
 let agenciaActiva = null;
 
 window.onload = () => {
   fetch(urlAgencias).then(r => r.text()).then(csv => procesarAgencias(csv)).catch(e => console.error(e)); 
-  fetch(urlSeries).then(r => r.text()).then(csv => procesarSeries(csv)).catch(e => console.error(e)); 
   setInterval(() => { 
     document.getElementById('reloj').innerText = new Date().toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit', second: '2-digit' }); 
   }, 1000);
@@ -636,9 +524,6 @@ function procesarAgencias(texto) {
     if(col.length <= COL_AGENCIA_NOMBRE || !col[COL_AGENCIA_NOMBRE]) continue;
     
     const nombre = col[COL_AGENCIA_NOMBRE].replace(/"/g, '').trim();
-    let accionFinal = (col[COL_ACCION_BASE] || '').replace(/"/g, '').trim();
-    if(accionFinal === '') accionFinal = 'No especificada';
-    
     const puede = (col[COL_PUEDE_REPORTAR] || '').replace(/"/g, '').trim().toUpperCase();
     
     const card = document.createElement('div');
@@ -648,23 +533,12 @@ function procesarAgencias(texto) {
     const classPuede = (puede === 'SI') ? 'badge-orange' : 'badge-black';
     const txtPuede = (puede === 'SI') ? '<i class="fa-solid fa-ban"></i> NO CUENTA CON KIT DE HERRAMIENTAS' : '<i class="fa-solid fa-check"></i> SÍ CUENTA CON KIT DE HERRAMIENTAS';
     
-    let classAccion = 'badge-white';
-    if (accionFinal.toUpperCase().includes('GARANTIA')) {
-      classAccion = 'badge-black';
-    } else if (accionFinal.toUpperCase().includes('CHECK LIST')) {
-      classAccion = 'badge-orange';
-    }
-    
     card.innerHTML = `
       <div class="card-header">
         <div class="card-name">${nombre}</div>
       </div>
       <div class="card-body">
-        <div class="data-group">
-          <span class="data-label">Acción Base D.B.:</span>
-          <span class="badge ${classAccion}">${accionFinal}</span>
-        </div>
-        <div style="margin-top: 8px;">
+        <div>
           <span class="data-label">Kit de herramientas:</span>
           <span class="badge ${classPuede}">${txtPuede}</span>
         </div>
@@ -672,27 +546,11 @@ function procesarAgencias(texto) {
     `;
     
     card.onclick = () => {
-      agenciaActiva = { nombre, accionBase: accionFinal, classAccion, puede, txtPuede, classPuede };
+      agenciaActiva = { nombre, puede, txtPuede, classPuede };
       abrirModalConAgencia();
     };
     
     container.insertBefore(card, noResultsMsg);
-  }
-}
-
-function procesarSeries(texto) { 
-  const lineas = texto.split(/\r?\n/);
-  for(let i = 1; i < lineas.length; i++) {
-    if(!lineas[i]) continue;
-    const col = parsearLineaCSV(lineas[i]);
-    if(col.length <= 5 || !col[5]) continue; 
-    cacheSeries.push({
-      vin: (col[5] || '').replace(/"/g, '').trim().toLowerCase(), 
-      originalVin: (col[5] || '').replace(/"/g, '').trim(), 
-      modelo: (col[3] || '').replace(/"/g, '').trim(), 
-      fechaRecepcion: (col[7] || '').replace(/"/g, '').trim(), 
-      accion: (col[11] || '').replace(/"/g, '').trim() 
-    });
   }
 }
 
@@ -716,18 +574,26 @@ function filtrarKiosco() {
   }
 }
 
+function abrirModalNuevaAgencia() {
+  const nombreInput = document.getElementById('input-agencia').value.trim() || 'AGENCIA NO REGISTRADA';
+  agenciaActiva = { 
+    nombre: nombreInput.toUpperCase(), 
+    puede: 'SI', 
+    txtPuede: '<i class="fa-solid fa-ban"></i> NO CUENTA CON KIT DE HERRAMIENTAS', 
+    classPuede: 'badge-orange' 
+  };
+  abrirModalConAgencia();
+}
+
 function abrirModalConAgencia() {
   if(!agenciaActiva) return;
   
   document.getElementById('modal-titulo').innerText = agenciaActiva.nombre;
   document.getElementById('modal-badge-rev').innerHTML = `<span class="badge ${agenciaActiva.classPuede}">${agenciaActiva.txtPuede}</span>`;
   
-  document.getElementById('select-armado').value = 'SIN_REGISTRO';
-  document.getElementById('input-vin-modal').value = '';
+  document.getElementById('select-armado').value = "";
   document.getElementById('resultado-vin-box').style.display = 'none';
   document.getElementById('btn-captura').style.display = 'none';
-  
-  evaluarDictamenGlobal();
   
   document.getElementById('overlay').style.display = 'block';
   const modal = document.getElementById('modal');
@@ -754,94 +620,42 @@ function cerrarModal() {
   }, 300);
 }
 
-function limpiarVIN(v) { 
-  return v.replace(/[\s\-]/g, '').replace(/[^a-zA-Z0-9]/g, '');
-}
-
-function evaluarDictamenGlobal() {
+function evaluarDictamen() {
   if(!agenciaActiva) return;
-
   const armado = document.getElementById('select-armado').value;
-  let accionCalculada = agenciaActiva.accionBase;
-
-  if (armado === 'CEDIS') {
+  const respuestaBox = document.getElementById('resultado-vin-box');
+  const btnCaptura = document.getElementById('btn-captura');
+  
+  if (!armado) {
+    respuestaBox.style.display = 'none';
+    btnCaptura.style.display = 'none';
+    return;
+  }
+  
+  let accionCalculada = '';
+  
+  // Aquí está aplicada la nueva lógica
+  if (armado === 'CEDIS' || armado === 'AGENCIA') {
     accionCalculada = 'SE REQUIERE CHECK LIST';
   } else if (armado === 'CESVE') {
     accionCalculada = 'PASA COMO GARANTIA';
   }
-
-  const contenedorAccion = document.getElementById('detalle-accion-container');
-  let classAccion = 'badge-white';
-  if (accionCalculada.toUpperCase().includes('GARANTIA')) {
-    classAccion = 'badge-black';
-  } else if (accionCalculada.toUpperCase().includes('CHECK LIST')) {
-    classAccion = 'badge-orange';
-  }
-  contenedorAccion.innerHTML = `<span class="badge ${classAccion}" style="font-size: 15px; padding: 8px 16px;">${accionCalculada}</span>`;
-
-  const rawVin = document.getElementById('input-vin-modal').value;
-  const vinClean = limpiarVIN(rawVin).toLowerCase();
-  const respuestaBox = document.getElementById('resultado-vin-box');
-  const btnCaptura = document.getElementById('btn-captura');
-
-  if(vinClean.length === 0) { 
-    respuestaBox.style.display = 'none'; 
-    btnCaptura.style.display = 'flex'; // Muestra el botón aunque no haya VIN (se basa en la agencia y armado)
-    return; 
-  }
-
+  
   respuestaBox.style.display = 'block';
   btnCaptura.style.display = 'flex';
-
-  if (vinClean.length < 17) { 
-    const faltan = 17 - vinClean.length;
-    respuestaBox.className = 'result-box warn-box';
-    respuestaBox.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i> <b>VIN incompleto:</b> faltan <b>${faltan}</b> dígitos para los 17 requeridos.<br><br><span style="font-size: 12px; font-weight: 600; color: var(--vento-gray-dark);">DICTAMEN ACTUAL: ${accionCalculada}</span>`;
-    return;
-  }
-
-  if (vinClean.length > 17) { 
-    respuestaBox.className = 'result-box warn-box';
-    respuestaBox.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i> <b>VIN excedido:</b> contiene <b>${vinClean.length}</b> caracteres.`;
-    return;
-  }
-
-  const registro = cacheSeries.find(s => s.vin === vinClean || s.vin.includes(vinClean)); 
   
-  let dictamenFinal = accionCalculada; 
-  let htmlVin = '';
-
-  if (registro) {
-    dictamenFinal = registro.accion || 'N/A'; 
-    htmlVin = `
-      <div style="font-size: 16px; font-weight: 800; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; color: var(--vento-orange);">
-        <i class="fa-solid fa-star"></i> VIN Localizado - Regla de Base Aplicada
-      </div>
-      <div class="result-grid" style="margin-bottom: 15px;">
-        <div class="result-item"><span class="data-label">Modelo</span><span class="data-value">${registro.modelo || 'N/A'}</span></div>
-        <div class="result-item"><span class="data-label">VIN Registrado</span><span class="data-value" style="font-family: monospace;">${registro.originalVin}</span></div>
-        <div class="result-item"><span class="data-label">Recepción</span><span class="data-value">${registro.fechaRecepcion || 'N/A'}</span></div>
-        <div class="result-item"><span class="data-label">Registro Original</span><span class="data-value" style="font-weight: 700;">${registro.accion || 'N/A'}</span></div>
-      </div>
-    `;
-  } else {
-    htmlVin = `
-      <div style="font-size: 15px; font-weight: 700; margin-bottom: 15px; display: flex; align-items: center; gap: 8px;">
-        <i class="fa-solid fa-circle-info"></i> VIN no localizado en Proyecto S. Se respeta la validación de la agencia/armado.
-      </div>
-    `;
-  }
-
-  let alertStyle = dictamenFinal.toUpperCase().includes('GARANTIA') 
+  let alertStyle = accionCalculada.includes('GARANTIA') 
     ? 'border-left: 8px solid var(--vento-black); background: var(--vento-white); color: var(--vento-black); border-top: 2px solid var(--vento-black); border-right: 2px solid var(--vento-black); border-bottom: 2px solid var(--vento-black);' 
-    : 'border-left: 8px solid var(--vento-orange); background: var(--vento-black); color: var(--vento-white);';
-
+    : 'border-left: 8px solid var(--vento-orange); background: var(--vento-black); color: var(--vento-white); border-top: 2px solid var(--vento-black); border-right: 2px solid var(--vento-black); border-bottom: 2px solid var(--vento-black);';
+  
   respuestaBox.className = 'result-box';
   respuestaBox.innerHTML = `
-    ${htmlVin}
+    <div style="font-size: 15px; font-weight: 700; margin-bottom: 15px; display: flex; align-items: center; gap: 8px; color: var(--vento-black);">
+      <i class="fa-solid fa-screwdriver-wrench"></i> Dictamen establecido por Origen de Armado
+    </div>
     <div style="padding: 20px; border-radius: 8px; ${alertStyle}">
       <span style="display:block; font-size: 13px; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 5px; font-weight: 800; opacity: 0.9;">Dictamen Final Oficial</span>
-      <span style="font-size: 24px; font-weight: 800;">${dictamenFinal}</span>
+      <span style="font-size: 24px; font-weight: 800;">${accionCalculada}</span>
     </div>
   `;
 }
@@ -853,50 +667,41 @@ async function copiarCaptura() {
   const btn = document.getElementById('btn-captura');
   const originalText = btn.innerHTML;
   
-  // Feedback inicial
   btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Generando imagen...';
   
-  // 1. Guardar los estilos originales para restaurarlos después
   const prevPosition = modalNode.style.position;
   const prevTop = modalNode.style.top;
   const prevTransform = modalNode.style.transform;
   const prevMaxHeight = modalBody.style.maxHeight;
   const prevOverflow = modalBody.style.overflowY;
   
-  // 2. Expandir el modal a su tamaño real quitando el scroll
-  // Se cambia a posición absoluta para que no se corte con el límite inferior del monitor
   modalNode.style.position = 'absolute';
   modalNode.style.top = '20px'; 
   modalNode.style.transform = 'translate(-50%, 0)'; 
   modalBody.style.maxHeight = 'none';
   modalBody.style.overflowY = 'visible';
   
-  // Pequeña pausa (50 milisegundos) para que el navegador aplique los cambios visuales antes de la foto
   await new Promise(resolve => setTimeout(resolve, 50));
   
   try {
     const canvas = await html2canvas(modalNode, {
       scale: 2, 
       backgroundColor: "#FFFFFF",
-      // Le indicamos a html2canvas que considere la nueva altura total expandida
       windowHeight: modalNode.scrollHeight + 100, 
       ignoreElements: (element) => element.classList.contains('no-capture')
     });
     
-    // 3. Restaurar los estilos inmediatamente después de tomar la captura
     modalNode.style.position = prevPosition;
     modalNode.style.top = prevTop;
     modalNode.style.transform = prevTransform;
     modalBody.style.maxHeight = prevMaxHeight;
     modalBody.style.overflowY = prevOverflow;
     
-    // Convertir el canvas a formato Blob para usar el portapapeles web
     canvas.toBlob(async function(blob) {
       try {
         const item = new ClipboardItem({ "image/png": blob });
         await navigator.clipboard.write([item]);
         
-        // Feedback de Éxito
         btn.innerHTML = '<i class="fa-solid fa-check"></i> ¡Copiado al Portapapeles!';
         btn.style.backgroundColor = 'var(--vento-black)';
         btn.style.borderColor = 'var(--vento-black)';
@@ -909,8 +714,6 @@ async function copiarCaptura() {
         
       } catch (err) {
         console.error("El navegador no soporta el copiado directo: ", err);
-        
-        // Fallback: Si el navegador bloquea el portapapeles, descarga la imagen automáticamente
         const link = document.createElement('a');
         link.download = 'Dictamen_Garantia.png';
         link.href = canvas.toDataURL();
@@ -925,7 +728,6 @@ async function copiarCaptura() {
     console.error("Error en la librería html2canvas: ", error);
     alert("Hubo un error al generar la captura. Revisa la consola.");
     
-    // Restaurar estilos también en caso de error
     modalNode.style.position = prevPosition;
     modalNode.style.top = prevTop;
     modalNode.style.transform = prevTransform;
